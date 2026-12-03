@@ -5697,6 +5697,61 @@ body.clear-sheet[data-theme] .sheet:has(#page-overview.active){overflow:visible!
 body.clear-sheet[data-theme] .sheet-head .tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden}
 body.clear-sheet[data-theme] .sheet-head .tab-group{flex:0 0 auto}
 body.clear-sheet[data-theme] .sheet:has(#page-overview.active) .sheet-head .tab{padding:14px 9px 15px;font-size:15px}
+
+/* ---------- Design D v2: cartaz compacto e painéis como no canvas ---------- */
+body.clear-sheet[data-theme] .sheet:has(#page-overview.active) .sheet-head{padding:24px 30px 0 236px!important}
+body.clear-sheet[data-theme] .d-hero{min-height:150px}
+body.clear-sheet[data-theme] .d-hero .wanted-poster.d-hero-poster{left:30px!important;top:-8px!important;width:172px!important;padding:12px 12px 12px!important;border-radius:3px;clip-path:none!important;transform:rotate(-2.5deg);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 92%,#fff),color-mix(in srgb,var(--paper) 88%,var(--paper-ink)))!important;box-shadow:0 18px 30px -12px rgba(0,0,0,.7)!important;animation:d-poster-in2 .6s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes d-poster-in2{0%{opacity:0;transform:translateY(-20px) rotate(-8deg)}100%{opacity:1;transform:rotate(-2.5deg)}}
+body.clear-sheet[data-theme] .d-hero .wanted-poster.d-hero-poster:hover{transform:rotate(-1deg) translateY(-2px)!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster::before,body.clear-sheet[data-theme] .d-hero .d-hero-poster .wanted-kicker,body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-epithet,body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-seal,body.clear-sheet[data-theme] .d-hero .d-hero-poster #posterName{display:none!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .wanted-title{margin:0!important;font:800 31px/1 var(--d-title)!important;letter-spacing:.03em!important;text-align:center;text-shadow:none!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .wanted-subtitle{display:block!important;margin:2px 0 7px!important;font:700 8px/1 var(--d-ui)!important;letter-spacing:.18em!important;text-align:center}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .wanted-subtitle::before,body.clear-sheet[data-theme] .d-hero .d-hero-poster .wanted-subtitle::after{display:none}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .wanted-image-frame{border:2.5px solid var(--paper-ink)!important;padding:0!important;box-shadow:none!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .portrait,body.clear-sheet[data-theme] .d-hero .d-hero-poster .portrait img{height:128px!important;min-height:128px!important;border:0!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .portrait-empty{font-size:10px!important;padding:6px}
+body.clear-sheet[data-theme] .d-poster-first{margin-top:8px;text-align:center;font:800 15px/1.1 var(--d-title);letter-spacing:.04em;text-transform:uppercase;color:var(--paper-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-bounty{margin:2px 0 0!important;font:800 19px/1.1 var(--d-title)!important;gap:0!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-bounty::before,body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-bounty::after{display:none}
+/* editar cartaz: botão discreto + painel flutuante */
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings{position:absolute!important;top:8px;right:8px;margin:0!important;border:0!important;padding:0!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings>summary{width:26px;height:26px;padding:0!important;border-radius:50%;display:grid!important;place-items:center;font-size:0!important;color:transparent;background:color-mix(in srgb,var(--paper-ink) 80%,transparent);opacity:0;transition:opacity .2s;cursor:pointer;list-style:none}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings>summary::-webkit-details-marker{display:none}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings>summary>*{display:none}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings>summary::after{content:"";width:13px;height:13px;background:var(--paper);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster:hover .poster-settings>summary,body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings[open]>summary,body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings>summary:focus-visible{opacity:1}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings[open]>:not(summary){position:absolute!important;left:-8px;top:34px;width:300px;z-index:30;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--d-hair);box-shadow:0 20px 40px -16px rgba(0,0,0,.8);color:var(--text)}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings[open] .portrait-actions{display:flex;flex-wrap:wrap;gap:6px}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings[open] .portrait-actions .input{flex:1 1 100%;background:var(--inset)!important;color:var(--text)!important;border-color:var(--d-hair)!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings[open] .portrait-actions .btn{background:var(--d-tile)!important;color:var(--text)!important;border-color:var(--d-hair)!important}
+body.clear-sheet[data-theme] .d-hero .d-hero-poster .poster-settings[open] .poster-image-editor{top:auto;bottom:auto;margin-top:96px}
+/* atributos: valor como texto + pílula de salvaguarda */
+body.clear-sheet[data-theme] .overview-attribute .overview-ability-input{background:transparent!important;border:1px solid transparent!important;color:var(--muted)!important;font:600 14px var(--font-ui)!important;width:52px!important;height:24px!important;min-height:24px!important}
+body.clear-sheet[data-theme] .overview-attribute .overview-ability-input:hover,body.clear-sheet[data-theme] .overview-attribute .overview-ability-input:focus{border-color:var(--d-hair)!important;background:rgba(0,0,0,.18)!important}
+body.clear-sheet[data-theme] .overview-attribute .d-save{order:4;margin-top:4px;padding:3px 10px;border-radius:999px;font:700 12px var(--d-ui);background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted)}
+body.clear-sheet[data-theme] .overview-attribute .d-save.on{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold2)}
+/* recursos: números como texto */
+body.clear-sheet[data-theme] .session-resource .resource-top b{font:700 12px var(--d-ui)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)!important}
+body.clear-sheet[data-theme] .session-resource .resource-top .ui-icon{display:none}
+body.clear-sheet[data-theme] .session-resource-value{gap:2px!important;align-items:baseline}
+body.clear-sheet[data-theme] .session-resource-value .input{width:52px!important;height:30px!important;padding:0 2px!important;text-align:right!important;background:transparent!important;border:1px solid transparent!important;font:800 24px/1 var(--d-title)!important;color:var(--text)!important}
+body.clear-sheet[data-theme] .session-resource-value .input:hover,body.clear-sheet[data-theme] .session-resource-value .input:focus{border-color:var(--d-hair)!important;background:rgba(0,0,0,.18)!important}
+body.clear-sheet[data-theme] .session-resource-value>span{color:var(--muted);font:700 15px var(--d-title)}
+body.clear-sheet[data-theme] .session-resource .bar{height:10px!important;background:color-mix(in srgb,var(--text) 8%,transparent)!important;border:0!important}
+body.clear-sheet[data-theme] .session-resource .hp-fill{background:linear-gradient(90deg,#C0392B,#E8664F)!important}
+body.clear-sheet[data-theme] .session-resource .pp-fill{background:linear-gradient(90deg,#3A6FD8,#7FA6F0)!important}
+body.clear-sheet[data-theme] .session-resource{border:0!important;padding:6px 0!important}
+/* perícias: bolinhas no lugar das caixas */
+body.clear-sheet[data-theme] .overview-skill input[type=checkbox]{appearance:none;-webkit-appearance:none;width:13px!important;height:13px!important;min-width:13px;min-height:13px!important;max-height:13px;flex:0 0 13px;padding:0!important;margin:0!important;border-radius:50%;border:2px solid color-mix(in srgb,var(--muted) 70%,transparent);background:transparent;cursor:pointer;transition:all .15s}
+body.clear-sheet[data-theme] .overview-skill input[type=checkbox]:checked{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+body.clear-sheet[data-theme] .overview-skill input[type=checkbox]:disabled{opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent),inset 0 0 0 2px var(--panel)}
+body.clear-sheet[data-theme] .overview-skill-tools{margin-bottom:8px}
+@media(max-width:860px){
+  body.clear-sheet[data-theme] .sheet:has(#page-overview.active) .sheet-head{padding:18px 18px 16px!important}
+  body.clear-sheet[data-theme] .d-hero .wanted-poster.d-hero-poster{position:relative!important;left:auto!important;top:auto!important;width:160px!important}
+}
 </style>
 <script id="refined-layer-js">
 /* Destaque breve no número quando PV/PP/Ambição mudam — só reage à ação do jogador. */
@@ -10320,11 +10375,15 @@ function dSkinWire(){
     attrs.querySelectorAll('.overview-attribute').forEach(el=>{const k=(el.querySelector('input')?.id||'').replace('overview-ability-','');el.classList.toggle('d-focus',k===focus);el.setAttribute('aria-pressed',k===focus?'true':'false')});
     grid.querySelectorAll('.overview-skill').forEach(el=>{const n=el.querySelector('[data-overview-skill]')?.dataset.overviewSkill,a=map[n];if(a&&el.dataset.dAttr!==ab[a])el.dataset.dAttr=ab[a];el.classList.toggle('d-focus',!!focus&&a===focus)});
     if(hint){hint.hidden=!focus;hint.firstElementChild.textContent=focus?'Perícias de '+full[focus]:''}
+    const saves=document.getElementById('overviewSaves');
+    attrs.querySelectorAll('.overview-attribute').forEach(el=>{const k=(el.querySelector('input')?.id||'').replace('overview-ability-','');const si=saves?.querySelector(`[data-overview-save="${k}"]`);if(!si)return;
+      let pill=el.querySelector('.d-save');if(!pill){pill=document.createElement('span');pill.className='d-save';el.appendChild(pill)}
+      const v=si.closest('label')?.querySelector('b')?.textContent||'';const t='Salv. '+v;if(pill.textContent!==t)pill.textContent=t;pill.classList.toggle('on',si.checked)});
   }
   attrs.addEventListener('click',e=>{if(e.target.closest('input'))return;const card=e.target.closest('.overview-attribute');if(!card)return;const k=(card.querySelector('input')?.id||'').replace('overview-ability-','');focus=focus===k?'':k;apply()});
   attrs.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('overview-attribute')){e.preventDefault();e.target.click()}});
   let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{attrs.querySelectorAll('.overview-attribute').forEach(el=>{if(!el.hasAttribute('tabindex'))el.tabIndex=0});apply();busy=false})});
-  mo.observe(grid,{childList:true});mo.observe(attrs,{childList:true});
+  mo.observe(grid,{childList:true});mo.observe(attrs,{childList:true});const sv=document.getElementById('overviewSaves');if(sv){mo.observe(sv,{childList:true,subtree:true,characterData:true});sv.addEventListener('change',()=>setTimeout(apply,30))}
   attrs.querySelectorAll('.overview-attribute').forEach(el=>el.tabIndex=0);apply();
 }
 dSkinWire();
@@ -10342,6 +10401,7 @@ function dLayout(){
   const tags=document.getElementById('overviewIdentityTags');if(tags){tags.classList.add('d-hero-tags');main.appendChild(tags)}
   const lvl=idp?.querySelector('.level-medallion');if(lvl)side.appendChild(lvl);
   if(poster){poster.classList.add('d-hero-poster');hero.appendChild(poster)}
+  const pn=poster?.querySelector('#posterName');if(pn&&poster){const fn=document.createElement('div');fn.className='d-poster-first';pn.after(fn);const up=()=>{const t=(pn.textContent||'').trim().split(/\s+/)[0]||'';if(fn.textContent!==t)fn.textContent=t};new MutationObserver(up).observe(pn,{childList:true,characterData:true,subtree:true});up()}
   hero.appendChild(main);hero.appendChild(side);
   head.insertBefore(hero,head.querySelector('#tabs'));
   if(idp){idp.classList.add('d-dream-panel');const h=idp.querySelector('.panel-head h2');if(h)h.textContent='Sonho e tripulação';const d5=idp.querySelector('#sheet-field-5');if(d5){const t=()=>{d5.title=d5.value};d5.addEventListener('input',t);setTimeout(t,500)}idp.querySelector('.identity-hero-grid')?.remove();if(left)left.appendChild(idp)}
