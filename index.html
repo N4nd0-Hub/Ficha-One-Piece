@@ -8942,10 +8942,10 @@ function bookUI(){const c=current();if(bookUi.characterId!==c.id){document.getEl
 function bookNormalize(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function bookSource(entry){return `${entry.book==='styles'?'Estilos Exclusivos 2.1 · PDF':'Livro do Jogador 2.1 ·'} p. ${entry.page}`}
 function bookText(raw){
- const structured=structuredBookHTML(raw);if(structured)return structured;
  const text=String(raw||'').replace(/\s+/g,' ').trim(),matches=[];
  for(const table of BOOK_TEXT_TABLES){const index=text.indexOf(table.needle);if(index>=0)matches.push({index,end:index+table.needle.length,table})}
- if(!matches.length)return bookParagraphs(raw);
+ const covered=matches.reduce((n,m)=>n+(m.end-m.index),0);
+ if(!matches.length||covered<text.length*.6){const structured=structuredBookHTML(raw);if(structured)return structured;if(!matches.length)return bookParagraphs(raw)}
  matches.sort((a,b)=>a.index-b.index||b.end-a.end);let pos=0,html='';
  for(const m of matches){if(m.index<pos)continue;html+=bookParagraphs(text.slice(pos,m.index));html+=bookTable(m.table);pos=m.end}return html+bookParagraphs(text.slice(pos));
 }
